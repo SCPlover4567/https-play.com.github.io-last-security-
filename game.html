@@ -184,6 +184,23 @@ function gunMeshNew(w){const gp=new THREE.Group(),M=c=>new THREE.MeshLambertMate
  else if(w=='lmg'){a(.09,.11,.45,ME,0,.01,-.1);a(.04,.04,.6,DK,0,.03,-.62);a(.07,.07,.3,PO,0,0,-.5);a(.045,.045,.08,DK,0,.03,-.95);a(.15,.15,.16,MG,0,-.15,-.14);a(.06,.13,.06,PO,0,-.11,.05);a(.07,.1,.34,PO,0,-.02,.3);a(.04,.04,.35,ST,0,.09,-.15);a(.015,.18,.015,ST,-.05,-.14,-.75);a(.015,.18,.015,ST,.05,-.14,-.75);a(.08,.04,.1,DK,0,.07,-.35)}
  else if(w=='dmr'){a(.07,.09,.4,ME,0,.01,-.12);a(.03,.03,.55,DK,0,.02,-.7);a(.075,.08,.32,WD,0,-.01,-.5);a(.05,.05,.04,DK,0,.02,-1);a(.045,.045,.2,DK,0,.09,-.15);a(.04,.04,.01,LN,0,.09,-.26);a(.05,.1,.09,MG,0,-.1,-.12);a(.06,.13,.06,WD,0,-.11,.04);a(.06,.12,.34,WD,0,-.03,.29);a(.015,.012,.14,ST,0,.07,-.6)}
  else{a(.07,.09,.4,0x2b3a2b,0,0,-.1);a(.035,.035,.7,DK,0,.02,-.65);a(.05,.05,.1,DK,0,.02,-1.02);a(.05,.05,.3,DK,0,.095,-.15);a(.045,.045,.01,LN,0,.095,-.31);a(.045,.045,.01,LN,0,.095,0);a(.03,.03,.04,0x333333,0,.07,-.08);a(.03,.03,.04,0x333333,0,.07,-.22);a(.06,.12,.36,0x2b3a2b,0,-.03,.28);a(.06,.04,.2,PO,0,.04,.28);a(.05,.08,.1,MG,0,-.09,-.12);a(.06,.13,.06,PO,0,-.11,.05);a(.015,.14,.015,ST,-.04,-.1,-.6);a(.015,.14,.015,ST,.04,-.1,-.6);a(.08,.02,.02,0x888888,.07,.02,-.02)}
+ // Ortak mekanik ayrıntılar: ray, gez/arpacık, tetik korkuluğu ve namlu ağzı.
+ const cyl=(r1,r2,len,color,x,y,z)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,len,12),M(color));m.rotation.x=Math.PI/2;m.position.set(x,y,z);gp.add(m);return m};
+ if(w!=='pistol'&&w!=='revolver'&&w!=='deagle'){
+  a(.045,.025,.52,0x101418,0,.095,-.24);a(.045,.065,.07,0x080a0c,0,.14,-.39);a(.04,.055,.06,0x080a0c,0,.14,-.04);
+  a(.018,.018,.24,0x777d82,0,.125,-.25);
+ }
+ if(['rifle','ak','dmr','lmg','sniper','smg'].includes(w)){
+  a(.16,.045,.16,0x111416,0,-.22,-.2);a(.13,.035,.12,0x33383b,0,-.19,-.2);
+  a(.025,.025,.12,0x858b8e,-.045,.12,-.08);a(.025,.025,.12,0x858b8e,.045,.12,-.08);
+ }
+ if(['sniper','dmr'].includes(w)){
+  a(.12,.12,.38,0x171b20,0,.18,-.24);a(.15,.15,.06,0x050607,0,.18,-.24);a(.09,.09,.08,0x050607,0,.18,-.02);
+ }
+ const muzzle=cyl(.045,.055,w==='sniper'||w==='dmr'?.2:.09,0x090b0d,0,.015,w==='sniper'||w==='dmr'?-.98:-.88);
+ const ring=cyl(.057,.057,.025,0x737a7e,0,.015,w==='sniper'||w==='dmr'?-1.08:-.94);
+ if(w==='shotgun'){a(.13,.035,.25,0x6b4423,0,-.09,-.45);a(.12,.025,.18,0x99918a,0,.06,-.78)}
+ gp.userData.muzzle=muzzle;gp.userData.muzzleRing=ring;
  return gp}
 function gunPickup(w){const gp=new THREE.Group(),gn=gunMesh(w);gn.scale.setScalar(1.4);gn.position.z=.25;gp.add(gn);const s=sprT(WP[w].n.toUpperCase());s.scale.set(2.2,.55,1);s.position.y=.9;gp.add(s);return gp}
 function dropGun(e){const m=gunPickup(e.w);m.position.set(e.x*SC,1,e.y*SC);scene.add(m);pk.push({t:'gun',x:e.x,y:e.y,m,lvl:e.w})}
@@ -234,6 +251,30 @@ function mkMesh(e){const k=e.k,hu=['d','sci','guard','mtf','chaos'].includes(k);
   if(k=='s096'){head.position.set(0,1.62,.14);la.scale.y=ra.scale.y=1.7;bx(.45,.25,.3,0x6a5f50,0,.95,0);bx(.2,.08,.02,0x111111,0,1.58,.29)}
   if(k=='s106'){b.rotation.x=.22;bx(.05,.04,.03,0x66ff66,-.07,1.76,.16);bx(.05,.04,.03,0x66ff66,.07,1.76,.16);bx(.04,.3,.04,0x1b4a22,-.2,.8,.1);bx(.04,.25,.04,0x1b4a22,.18,.75,.12)}
  }
+ // İnsan sınıfları için katmanlı taktik teçhizat ve daha okunaklı siluet.
+ if(['guard','mtf','chaos'].includes(k)){
+  const armor=k==='chaos'?0x3b3429:(k==='mtf'?0x202a35:0x26354a),trim=k==='chaos'?0x8b3328:0x59636b;
+  bx(.58,.48,.37,armor,0,1.25,.015); // balistik yelek
+  bx(.42,.08,.39,trim,0,1.48,.02); // omuz/üst panel
+  bx(.16,.2,.12,0x111518,-.2,1.23,.22);bx(.16,.2,.12,0x111518,0,1.23,.22);bx(.16,.2,.12,0x111518,.2,1.23,.22);
+  bx(.22,.12,.1,trim,0,1.52,.22); // kimlik/arma plakası
+  bx(.18,.13,.08,0x101316,-.37,1.56,0);bx(.18,.13,.08,0x101316,.37,1.56,0); // omuz koruması
+  bx(.11,.27,.1,0x15191d,-.37,1.22,.02);bx(.11,.27,.1,0x15191d,.37,1.22,.02); // kol korumaları
+  bx(.13,.18,.12,0x171b1e,-.17,.78,.12);bx(.13,.18,.12,0x171b1e,.17,.78,.12); // dizlikler
+  bx(.23,.12,.36,0x111416,-.14,.08,.05);bx(.23,.12,.36,0x111416,.14,.08,.05); // botlar
+  bx(.045,.42,.045,trim,-.2,1.22,-.2);bx(.045,.42,.045,trim,.2,1.22,-.2); // yelek askıları
+  if(k==='mtf'){
+   bx(.38,.2,.36,0x111820,0,2.0,0);bx(.4,.12,.37,0x303a45,0,1.94,0);
+   bx(.34,.12,.025,0x101820,0,1.79,.17);bx(.26,.035,.03,0x38bde0,0,1.79,.19); // vizör
+   bx(.12,.18,.12,0x111820,-.25,1.15,-.16);bx(.12,.18,.12,0x111820,.25,1.15,-.16);
+  }else if(k==='guard'){
+   bx(.38,.16,.34,0x1d2b3b,0,1.98,0);bx(.34,.07,.36,0x101820,0,1.91,0);
+   bx(.3,.045,.025,0x182c42,0,1.77,.18);bx(.14,.06,.03,0xe0b341,0,1.77,.2);
+  }else{
+   bx(.38,.12,.35,0x211e1a,0,1.96,0);bx(.34,.06,.36,0x332d25,0,1.9,0);
+   bx(.34,.08,.03,0x171514,0,1.76,.18);bx(.13,.06,.03,0xb52b25,0,1.76,.2);
+  }
+ }
  if(e.w){const gn=gunMesh(e.w);gn.position.set(.1,1.12,.2);gn.rotation.y=Math.PI;b.add(gn)}
  const bar=new THREE.Group(),bm=(c,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1,.1),new THREE.MeshBasicMaterial({color:c,depthTest:false,transparent:true}));m.renderOrder=10+z;m.position.z=z*.001;bar.add(m)};bm(0x331111,0);bm(0x44dd55,1);bar.visible=false;
  scene.add(gp);scene.add(bar);egrp.push(gp,bar);e.m=gp;e.bar=bar;e.pt={ll,rl,la,ra,b}}
@@ -252,15 +293,34 @@ function anim(e,dt){e.at=Math.max(0,e.at-dt);if(!e.m)return;const p=e.pt;
  if(e.w){p.la.rotation.x=-1.3;p.ra.rotation.x=-1.45+e.at*3}else if(e.melee){const w=e.at>0?Math.sin(e.at/.35*Math.PI):0;p.la.rotation.x=p.ra.rotation.x=-.4-w*1.3}else{p.la.rotation.x=-s;p.ra.rotation.x=s}
  p.b.position.y=Math.abs(s)*.06+Math.sin(performance.now()/500+e.x)*.008;
  let d=Math.atan2(e.ldx,e.ldy)-e.m.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));e.m.rotation.y+=d*Math.min(1,dt*10)}
+// Oyuncu atışı artık nişangâhın merkezinden gerçek 3B ışın gönderir.
+function playerAimHit(range){
+ const origin=new THREE.Vector3(),dir=new THREE.Vector3();cam.getWorldPosition(origin);cam.getWorldDirection(dir);
+ const maxD=range*SC;let best=null,bestD=maxD;
+ for(const o of ents){if(o===P||o.dead||!hostile(P,o))continue;
+  const center=new THREE.Vector3(o.x*SC,o.k==='s939'?.82:1.05,o.y*SC),oc=origin.clone().sub(center);
+  const b=oc.dot(dir),c=oc.dot(oc)-.78*.78,disc=b*b-c;if(disc<0)continue;
+  const t=-b-Math.sqrt(disc);if(t<0||t>bestD)continue;
+  const px=origin.x+dir.x*t,pz=origin.z+dir.z*t;
+  const hitPoint={x:px/SC,y:pz/SC};if(!los(P,hitPoint))continue;
+  best=o;bestD=t;
+ }
+ return best;
+}
 function atk(e){if(e.cd>0||e.dead)return;const R=e.rng||(e.melee?55:0);if(!R)return;
  if(e==P&&e.w){if(e.rl>0)return;if(e.mag<=0){if(e.res>0)reload();else if(!e.nt||rt>e.nt){toast('❌ Mermi bitti!');e.nt=rt+3}return}}
- const t=e==P?aimT(R,e.rng?.3:.9):near(e,R);
+ const playerShot=e===P&&!!e.rng;
+ const t=playerShot?playerAimHit(R):(e===P?aimT(R,e.rng?.3:.9):near(e,R));
  if(!t&&!(e==P&&e.rng))return;if(t&&e!=P&&!los(e,t))return;
  e.cd=e.dash>0?e.acd/2:e.acd;
  if(t&&e!=P){const dx=t.x-e.x,dy=t.y-e.y,d=Math.hypot(dx,dy)||1;e.ldx=dx/d;e.ldy=dy/d}
- if(e.rng){const q=WP[e.w]||WP.pistol,n=q.pel||1,bx2=t?t.x:e.x-Math.sin(yaw)*R,by2=t?t.y:e.y-Math.cos(yaw)*R,dd=Math.hypot(bx2-e.x,by2-e.y);
+ if(e.rng){const q=WP[e.w]||WP.pistol,n=q.pel||1;
+  // Mermi izleri nişangâh doğrultusunda ilerler; NPC'lerin eski hedefleme davranışı korunur.
+  const bx2=t?t.x:e.x-Math.sin(e===P?yaw:Math.atan2(-e.ldx,-e.ldy))*R;
+  const by2=t?t.y:e.y-Math.cos(e===P?yaw:Math.atan2(-e.ldx,-e.ldy))*R;
+  const dd=Math.hypot(bx2-e.x,by2-e.y);
   for(let i=0;i<n;i++)tracer(e.x,e.y,bx2+(Math.random()-.5)*q.spread*dd*2,by2+(Math.random()-.5)*q.spread*dd*2);
-  if(t&&(e==P||Math.random()<.55))hit(t,e.dmg*n*(n>1?1-.5*dd/R:1),e);
+  if(t&&(e===P||Math.random()<.55))hit(t,e.dmg*n*(n>1?1-.5*dd/R:1),e);
   if(e==P){e.mag--;e.kick=q.kick;e.mz=.06}snd(e.w,1,e==P?0:Math.hypot(e.x-P.x,e.y-P.y))}
  else if(t){snd('claw',.8,e==P?0:Math.hypot(e.x-P.x,e.y-P.y));hit(t,e.dmg*(e.dash>0?3:1),e)}
  e.at=e.rng?.12:.35}

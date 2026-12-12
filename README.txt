@@ -1,12 +1,14 @@
-LAST SECURITY - TEST PAKETI
+LAST SECURITY — TEST BUILD v1.3
 
-1) ZIP dosyasini bir klasore cikart.
-2) index.html dosyasini Chrome, Edge veya Opera ile ac.
-3) Ana menudeki OYNA dugmesine bas.
-4) Oyun sayfasinda bir rol secerek baslat.
+GitHub Pages'e yükleme:
+1) index.html ve game.html dosyalarını depo köküne yükleyin.
+2) assets klasörünü içindeki background.png ile birlikte depo köküne yükleyin.
+3) Mevcut dosyaların üzerine yazın ve Commit changes yapın.
+4) Settings > Pages bölümünde main / (root) seçili olmalı.
 
-NOTLAR:
-- Bu paket mevcut tek oyunculu prototipi ana menuye baglar.
-- Oyun, Three.js kutuphanesini CDN uzerinden yukler; oyunu baslatmak icin internet baglantisi gerekir.
-- Gercek cok oyunculu sunucu bu pakette bulunmaz.
-- Herkese acik internet adresi (or. lastsecurity.example) otomatik olarak yayinlanmis degildir. ZIP'i Netlify veya GitHub Pages gibi bir statik site hizmetine yukleyerek herkese acik URL elde edebilirsin.
+Güncellemeler:
+- Oyuncu ateşi artık kamera/nişangâh merkezinden 3B ışınla hedef seçer.
+- Silah modellerine namlu, ray, nişangâh, mekanik ayrıntılar eklendi.
+- Muhafız, MTF ve Kaos karakterlerine zırh, yelek, kask, omuzluk, dizlik ve bot ayrıntıları eklendi.
+
+Not: Three.js CDN üzerinden yüklendiği için internet bağlantısı gerekir. Bu sürüm yerel tarayıcı prototipidir; çevrimiçi çok oyunculu sunucu içermez.
